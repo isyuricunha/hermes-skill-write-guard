@@ -1,5 +1,8 @@
 # Hermes Skill Write Guard
 
+[![CI](https://github.com/isyuricunha/hermes-skill-write-guard/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/isyuricunha/hermes-skill-write-guard/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/isyuricunha/hermes-skill-write-guard)](https://github.com/isyuricunha/hermes-skill-write-guard/releases)
+
 A Hermes plugin that restricts autonomous conversation-review skill writes to relevant, reusable knowledge while allowing native skill curation under separate, stricter ownership checks.
 
 ## Behavior
@@ -12,7 +15,32 @@ A Hermes plugin that restricts autonomous conversation-review skill writes to re
 
 ## Installation
 
-Copy `__init__.py` and `plugin.yaml` into the Hermes user plugin directory under `skill-write-guard/`, enable the plugin, and reload the host according to its plugin lifecycle. Requires Hermes hooks `pre_api_request`, `pre_tool_call`, and `on_skill_lifecycle` and the native skill ownership API. Unsupported/missing request metadata fails closed to the original review policy.
+Install directly with the native [Hermes plugin manager](https://github.com/NousResearch/hermes-agent):
+
+```sh
+hermes plugins install isyuricunha/hermes-skill-write-guard --enable
+```
+
+Review any security prompts before accepting. Reload plugins or restart the gateway at a safe time so running processes use the new hooks.
+
+Verify installation:
+
+```sh
+hermes plugins show skill-write-guard
+hermes plugins doctor skill-write-guard --ci
+```
+
+Update using:
+
+```sh
+hermes plugins update skill-write-guard
+```
+
+Requires Hermes hooks `pre_api_request`, `pre_tool_call`, and `on_skill_lifecycle` and the native skill ownership API. Unsupported or missing request metadata retains the original review restrictions.
+
+## Releases
+
+CI tests the plugin on Python 3.10 through 3.14. After tests pass on the main branch, Python Semantic Release applies Conventional Commits, updates the manifest version and changelog, creates a Git tag and publishes a GitHub release. See [releases](https://github.com/isyuricunha/hermes-skill-write-guard/releases).
 
 ## Tests
 
