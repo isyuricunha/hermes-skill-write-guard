@@ -19,3 +19,5 @@ Copy `__init__.py` and `plugin.yaml` into the Hermes user plugin directory under
 `python -m unittest discover -s tests -v`
 
 The unit tests exercise identity scoping, expiry, review policy, curator eligibility, batch handling and hook registration. Native integration validation should run against the installed Hermes version before deployment.
+
+For an end-to-end check, use an isolated Hermes profile with the plugin enabled and two adopted overlapping fixture skills. Run `hermes curator run --sync --consolidate` and verify the run report, the skill ledger, the preservation of both rules, and the archive of the absorbed skill. Include an unrelated, unmanaged fixture and verify that it remains unchanged. Do not use production skills as test fixtures.
