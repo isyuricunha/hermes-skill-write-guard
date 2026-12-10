@@ -13,6 +13,16 @@ No core patches, extra runtime dependencies, API keys, or separate model are req
 
 [Install](#install) · [How it works](#how-it-works) · [Usage](#usage) · [Configuration](#configuration) · [Security](#security) · [Troubleshooting](#troubleshooting) · [Changelog](CHANGELOG.md)
 
+## Purpose and use cases
+
+Prevent incidental task details from turning into persistent, redundant skills. Distinguish autonomous conversation-review writes from native curator consolidation and explicit user-directed maintenance.
+
+Typical use cases:
+
+- Reject incident-specific skill notes that would pollute a reusable library.
+- Allow a background review to improve a relevant skill within its permitted scope.
+- Consolidate overlapping skills through the native curator without conflating its policy with conversation learning.
+
 ## Features
 
 | Area | What the plugin provides |
