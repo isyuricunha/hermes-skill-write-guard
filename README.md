@@ -40,7 +40,7 @@ Typical use cases:
 
 ### Requirements
 
-- Hermes Agent with its native plugin manager, the `pre_api_request`, `pre_tool_call`, and `on_skill_lifecycle` hooks, and the native skill provenance and ownership APIs.
+- Hermes Agent 1.0.0 or a compatible later 1.x release with its native plugin manager, the `pre_api_request`, `pre_tool_call`, and `on_skill_lifecycle` hooks, and the native skill provenance and ownership APIs.
 - A Hermes profile in which the plugin can run in the native plugin host.
 - For LLM-assisted curation, a working model configured in Hermes.
 
