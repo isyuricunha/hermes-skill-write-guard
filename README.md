@@ -273,7 +273,7 @@ This workflow has been validated with a real model and synthetic skills. The aut
 
 ### Releases
 
-GitHub Actions runs the Python 3.10 to 3.14 test matrix before Python Semantic Release publishes a new version on the main branch. Conventional Commits determine the version change; the release process updates `plugin.yaml` and [CHANGELOG.md](CHANGELOG.md), creates the corresponding Git tag, and publishes a GitHub release.
+GitHub Actions runs the Python 3.10 to 3.14 test matrix before Semantic Release (`@semantic-release/core`) publishes a new version on the main branch. Conventional Commits determine the version change; the release process updates `plugin.yaml` and [CHANGELOG.md](CHANGELOG.md), creates the corresponding Git tag, and publishes a GitHub release.
 
 Contributions should include focused tests and documentation for behavioral changes.
 
@@ -282,3 +282,11 @@ Contributions should include focused tests and documentation for behavioral chan
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent): native skill management, background review, curator, and plugin runtime.
 - [Hermes Prompt Reload](https://github.com/isyuricunha/hermes-prompt-reload): refresh supported prompts and capabilities without resetting conversations.
 - [Hermes Discord Server Admin](https://github.com/isyuricunha/hermes-discord-server-admin): native Discord administration tools for Hermes.
+
+## Release automation
+
+After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.
+
+Run `node --test release/manifest.test.mjs` from the checkout root with Node.js 26 to check version handling without publishing. After a release, fast-forward a clean development checkout with `git pull --ff-only`. Update the installed plugin separately with `hermes plugins update skill-write-guard`.
+
+If publication stops after a version commit, compare the tested commit, changelog, tag, Git notes and GitHub release before retrying. Restore only missing artifacts from the verified release commit. Never move a published tag.
